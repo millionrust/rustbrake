@@ -1,0 +1,50 @@
+[package]
+name = "rustbrake"
+version = "0.1.0"
+edition = "2024"
+description = "A simple, fast, cross-platform video converter. A minimal alternative to HandBrake."
+authors = ["Rustbrake contributors"]
+license = "MIT"
+readme = "README.md"
+default-run = "rustbrake"
+
+[package.metadata.bundle]
+name = "Rustbrake"
+identifier = "com.rustbrake.desktop"
+icon = ["assets/icons/app.png", "assets/icons/app@2x.png"]
+copyright = "Copyright (c) 2026 Rustbrake contributors"
+category = "public.app-category.video"
+short_description = "Simple video converter"
+long_description = """
+Rustbrake is a simple, fast, cross-platform video converter.
+Drop a file in, pick a preset, get a smaller file out. No 50-tab
+preferences dialog — just four opinionated presets and a Convert button.
+"""
+osx_minimum_system_version = "12.0"
+deb_depends = ["libssl3", "libxkbcommon0"]
+
+[dependencies]
+anyhow = "1.0"
+dirs = "6.0"
+gpui = { version = "0.2.2", features = ["test-support"] }
+gpui-component = "0.5.1"
+libc = "0.2"
+rfd = "0.15"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc = "0.2"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+opt-level = 3
+panic = "abort"

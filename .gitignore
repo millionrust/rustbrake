@@ -1,0 +1,7 @@
+/target
+.DS_Store
+*.swp
+*.swo
+.claude/
+assets/ffmpeg/*/ffmpeg
+assets/ffmpeg/*/ffmpeg.exe
